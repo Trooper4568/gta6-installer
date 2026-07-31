@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grand Theft Auto VI Installer</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    font-family:Segoe UI,Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.box{
+    width:650px;
+    background:#1d1d1d;
+    border:1px solid #444;
+    border-radius:12px;
+    padding:30px;
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+h1{
+    text-align:center;
+    margin-top:0;
+    color:#ff6a00;
+}
+
+.progress{
+    width:100%;
+    height:28px;
+    background:#333;
+    border-radius:8px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.bar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#ff6a00,#ffd000);
+    transition:.2s;
+}
+
+.info{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.small{
+    color:#bbb;
+    margin-top:10px;
+}
+
+.footer{
+    margin-top:25px;
+    font-size:15px;
+    color:#999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>Grand Theft Auto VI Installer</h1>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="info" id="percent">Preparing download...</div>
+
+<div class="small" id="status">
+Connecting to Rockstar Servers...
+</div>
+
+<div class="footer">
+Download Size: <b>347.82 GB</b><br>
+Current Speed: <span id="speed">0 MB/s</span><br>
+Time Remaining: <span id="time">Calculating...</span>
+</div>
+
+</div>
+
+<script>
+
+let percent=0;
+
+const messages=[
+"Connecting to Rockstar Servers...",
+"Downloading Vice City...",
+"Installing NPC AI...",
+"Loading Vehicle Physics...",
+"Downloading Beach Textures...",
+"Optimizing Graphics...",
+"Installing Story Mode...",
+"Adding Alligator Physics...",
+"Finalizing Installation..."
+];
+
+function rand(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+let timer=setInterval(()=>{
+
+percent+=rand(1,4);
+
+if(percent>100) percent=100;
+
+document.getElementById("bar").style.width=percent+"%";
+document.getElementById("percent").innerHTML=percent+"% Complete";
+
+document.getElementById("status").innerHTML=
+messages[Math.floor(percent/12)] || "Finishing...";
+
+document.getElementById("speed").innerHTML=
+rand(40,280)+" MB/s";
+
+let mins=Math.max(0,Math.floor((100-percent)/4));
+document.getElementById("time").innerHTML=
+mins+" min";
+
+if(percent>=100){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+document.querySelector(".box").innerHTML=`
+<h1>Installation Complete</h1>
+
+<h2 style="color:#00ff66;text-align:center;">
+🎉 Just kidding!
+</h2>
+
+<p style="text-align:center;font-size:20px;">
+There was never a download.
+</p>
+
+<p style="text-align:center;color:#bbb;">
+You just got pranked 😄
+</p>
+`;
+
+},1000);
+
+}
+
+},350);
+
+</script>
+
+</body>
+</html>
